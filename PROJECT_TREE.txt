@@ -1,0 +1,117 @@
+GEO Auditor Project Structure
+==============================
+
+geo-auditor/
+│
+├── 📚 Documentation
+│   ├── README.md                  # Main documentation
+│   ├── QUICKSTART.md             # Quick start guide
+│   ├── ARCHITECTURE.md           # System architecture
+│   ├── CONTRIBUTING.md           # Contribution guidelines
+│   ├── CODE_OF_CONDUCT.md        # Community standards
+│   ├── CHANGELOG.md              # Version history
+│   ├── PROJECT_SUMMARY.md        # Project overview
+│   └── LICENSE                   # MIT License
+│
+├── 🐍 Core Library (geo_auditor/)
+│   ├── __init__.py               # Package initialization
+│   ├── crawler.py                # Web crawling & sitemap parsing
+│   ├── extractor.py              # HTML content extraction
+│   ├── features.py               # Feature computation
+│   ├── scoring.py                # GEO score calculation (BM25 + MiniLM)
+│   ├── suggestions.py            # Improvement recommendations
+│   └── utils.py                  # Helper utilities
+│
+├── 💻 CLI Tool (cli/)
+│   └── geo.py                    # Command-line interface
+│                                 #   - geo scan <url>
+│                                 #   - geo scan-site <sitemap>
+│
+├── 🎨 Dashboard (dashboard/)
+│   └── app.py                    # Streamlit web interface
+│                                 #   - Interactive UI
+│                                 #   - Batch processing
+│                                 #   - Visualizations
+│
+├── 🧪 Tests (tests/)
+│   ├── __init__.py
+│   ├── test_crawler.py           # Crawler tests (4 tests)
+│   ├── test_extractor.py         # Extractor tests (8 tests)
+│   └── test_scoring.py           # Scoring tests (3 tests)
+│                                 # Total: 15 tests, all passing ✓
+│
+├── 📓 Examples (examples/)
+│   └── demo_notebook.ipynb       # Jupyter notebook demo
+│
+├── 📦 Configuration
+│   ├── requirements.txt          # Python dependencies
+│   └── setup.py                  # Package setup
+│
+└── 🔧 Project Files
+    ├── .gitignore                # Git ignore rules
+    └── PROJECT_TREE.txt          # This file
+
+Key Features
+============
+
+✓ CLI Tool              Scan URLs from command line
+✓ Streamlit Dashboard   Interactive web interface
+✓ Python Library        Use in your own scripts
+✓ BM25 Retrieval        Keyword-based scoring
+✓ MiniLM Embeddings     Semantic similarity
+✓ Batch Processing      Scan multiple pages
+✓ Custom Queries        Test with your queries
+✓ JSON/CSV Export       Multiple output formats
+✓ Offline Operation     No API keys needed
+✓ Laptop Friendly       CPU-only, ~500MB RAM
+✓ Open Source           MIT License
+
+Scoring System
+==============
+
+GEO Score (0-100) = Weighted sum of:
+  35%  Retrievability      (BM25 + Semantic)
+  25%  Content Structure   (Headings, lists, JSON-LD)
+  20%  Citeability         (Links, answerable spans)
+  10%  Readability         (Sentence metrics)
+  10%  Metadata Quality    (Title, description)
+
+Quick Start
+===========
+
+1. Install:
+   pip install -r requirements.txt
+
+2. CLI Scan:
+   python cli/geo.py scan https://example.com
+
+3. Dashboard:
+   streamlit run dashboard/app.py
+
+4. Python Library:
+   from geo_auditor import score_page, crawl_url
+   
+Dependencies
+============
+
+Core:
+  - requests           Web crawling
+  - beautifulsoup4     HTML parsing
+  - rank-bm25         BM25 scoring
+  - sentence-transformers  MiniLM embeddings
+  - numpy             Numerical operations
+
+UI:
+  - streamlit         Dashboard
+  - pandas            Data handling
+
+Testing:
+  - pytest            Test framework
+
+Status: v0.1.0 - Prototype Release
+===================================
+All core features implemented ✓
+All tests passing ✓
+Documentation complete ✓
+Ready for GitHub publication ✓
+
