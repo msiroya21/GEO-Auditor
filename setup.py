@@ -14,7 +14,7 @@ setup(
     description="A tool to assess Generative Engine Optimization readiness",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/geo-auditor",
+    url="https://github.com/msiroya21/geo-auditor",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 3 - Alpha",
@@ -36,6 +36,7 @@ setup(
         "numpy>=1.24.0",
         "streamlit>=1.28.0",
         "pandas>=2.0.0",
+        "plotly>=5.24.0", 
     ],
     entry_points={
         'console_scripts': [

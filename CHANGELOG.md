@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2025-01-XX
+## [0.1.0] - 19-11-2025
 
 ### Added
 - Initial prototype release
@@ -22,10 +22,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - JSON and CSV output formats
   - Custom query support
 - Streamlit dashboard (`dashboard/app.py`):
-  - Single URL scanning interface
-  - Batch URL analysis
-  - Interactive visualizations
+  - Single URL scanning interface with rich visualizations
+  - Batch URL analysis with comparative charts
+  - Interactive visualizations:
+    - Overall GEO Score Gauge (speedometer)
+    - 5-Dimension Spider Chart (radar chart for sub-scores)
+    - AI Retrieval Performance Comparison (BM25 vs Semantic)
+    - GEO Feature Checklist with detailed descriptions
+    - Batch scatter plot with quadrant analysis
   - Score breakdowns and suggestions
+  - Educational expanders explaining retrieval concepts
 - Comprehensive scoring system:
   - Retrievability (35% weight)
   - Content Structure (25% weight)
@@ -68,6 +74,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - numpy >= 1.24.0
 - streamlit >= 1.28.0
 - pandas >= 2.0.0
+- plotly >= 5.24.0
 - pytest >= 7.4.0
 
 ### Technical Details

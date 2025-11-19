@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# Frontend (React) - Work in Progress
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+⚠️ **This frontend is not currently active in the GEO Auditor project.**
 
-## Available Scripts
+The main user interface is currently the **Streamlit dashboard** (`dashboard/app.py`), which provides all the interactive analysis and visualization features.
 
-In the project directory, you can run:
+## About This Frontend
 
-### `npm start`
+This is a React-based frontend scaffolded with Create React App, intended for future development of a more advanced web interface for GEO Auditor.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Current Status**: Placeholder/boilerplate code
+**Active UI**: Streamlit dashboard (see root README.md)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Future Development Ideas
 
-### `npm test`
+This React frontend could be developed to provide:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Modern Web Interface**: Professional web app UI with shadcn/ui components
+- **Real-time Analysis**: WebSocket connections for live crawling progress
+- **Advanced Visualizations**: Interactive charts using Plotly.js or D3.js
+- **Historical Tracking**: View score changes over time
+- **Competitive Analysis**: Compare multiple domains side-by-side
+- **Team Collaboration**: Multi-user access with authentication
+- **API Integration**: Connect to the FastAPI backend (see `backend/` folder)
+- **Chrome Extension**: Browser extension for on-page GEO analysis
 
-### `npm run build`
+## Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **React** 18+ with functional components and hooks
+- **Tailwind CSS** for styling
+- **shadcn/ui** component library
+- **CRACO** for custom Create React App configuration
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Setup (if developing)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+cd frontend
+npm install
+npm start
+```
 
-### `npm run eject`
+Runs on [http://localhost:3000](http://localhost:3000)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Contributing
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+If you'd like to develop this frontend:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. See the main project's `CONTRIBUTING.md`
+2. Coordinate with the backend API development
+3. Ensure feature parity with the Streamlit dashboard
+4. Follow the existing shadcn/ui component patterns
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**For active development, use the Streamlit dashboard:**
+```bash
+streamlit run dashboard/app.py
+```

@@ -1,12 +1,10 @@
 # Contributing to GEO Auditor
 
-Thank you for your interest in contributing to GEO Auditor! 🎉
+Thank you for your interest in contributing to GEO Auditor! 
 
 This document provides guidelines for contributing to this project.
 
-## Code of Conduct
 
-By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## How Can I Contribute?
 
@@ -54,7 +52,7 @@ Enhancement suggestions are welcome! Please:
 
 ```bash
 # Clone your fork
-git clone https://github.com/yourusername/geo-auditor.git
+git clone https://github.com/msiroya21/geo-auditor.git
 cd geo-auditor
 
 # Create virtual environment
@@ -142,25 +140,25 @@ docs(readme): add installation instructions
 
 ### High Priority
 
-- 📊 Visualization improvements in Streamlit dashboard
-- 🧪 More comprehensive test coverage
-- 📝 Documentation improvements and examples
-- 🐛 Bug fixes and error handling
+-  Visualization improvements in Streamlit dashboard
+-  More comprehensive test coverage
+-  Documentation improvements and examples
+-  Bug fixes and error handling
 
 ### Medium Priority
 
-- 🚀 Performance optimizations
-- 🎯 New scoring metrics and features
-- 📦 Better packaging and distribution
-- 📊 CLI output formatting
+-  Performance optimizations
+-  New scoring metrics and features
+-  Better packaging and distribution
+-  CLI output formatting
 
 ### Future Ideas
 
-- 🌐 JavaScript rendering support
-- 🤖 ML-based scoring models
-- 📈 Historical tracking
-- 🔌 API endpoints
-- 🔧 Chrome extension
+-  JavaScript rendering support
+-  ML-based scoring models
+-  Historical tracking
+-  API endpoints
+-  Chrome extension
 
 ## Questions?
 
@@ -178,4 +176,4 @@ All contributors will be:
 - Credited in release notes
 - Acknowledged in the project
 
-Thank you for making GEO Auditor better! 🚀
+Thank you for making GEO Auditor better! 

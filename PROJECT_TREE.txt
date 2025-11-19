@@ -4,13 +4,10 @@ GEO Auditor Project Structure
 geo-auditor/
 │
 ├── 📚 Documentation
-│   ├── README.md                  # Main documentation
-│   ├── QUICKSTART.md             # Quick start guide
-│   ├── ARCHITECTURE.md           # System architecture
+│   ├── README.md                  # Main documentation (comprehensive)
+│   ├── ARCHITECTURE.md           # System architecture & module details
 │   ├── CONTRIBUTING.md           # Contribution guidelines
-│   ├── CODE_OF_CONDUCT.md        # Community standards
 │   ├── CHANGELOG.md              # Version history
-│   ├── PROJECT_SUMMARY.md        # Project overview
 │   └── LICENSE                   # MIT License
 │
 ├── 🐍 Core Library (geo_auditor/)
@@ -28,10 +25,24 @@ geo-auditor/
 │                                 #   - geo scan-site <sitemap>
 │
 ├── 🎨 Dashboard (dashboard/)
-│   └── app.py                    # Streamlit web interface
-│                                 #   - Interactive UI
-│                                 #   - Batch processing
-│                                 #   - Visualizations
+│   ├── app.py                    # Streamlit main page (landing)
+│   └── pages/
+│       ├── 1_Analyze.py          # Single URL analysis + visualizations
+│       └── 2_Batch.py            # Batch analysis + comparative charts
+│                                 #   Features:
+│                                 #   - Speedometer gauge charts
+│                                 #   - 5-dimension spider charts
+│                                 #   - BM25 vs Semantic comparison
+│                                 #   - Feature checklist tables
+│                                 #   - Scatter plots with quadrant analysis
+│
+├── 🚧 Work in Progress
+│   ├── backend/                  # FastAPI server (not active)
+│   │   ├── server.py             # API boilerplate with MongoDB
+│   │   └── README.md             # Future development ideas
+│   └── frontend/                 # React app (not active)
+│       ├── src/                  # shadcn/ui components
+│       └── README.md             # Future development ideas
 │
 ├── 🧪 Tests (tests/)
 │   ├── __init__.py
@@ -55,11 +66,12 @@ Key Features
 ============
 
 ✓ CLI Tool              Scan URLs from command line
-✓ Streamlit Dashboard   Interactive web interface
+✓ Streamlit Dashboard   Multi-page interactive web interface
+✓ Rich Visualizations   Gauges, spider charts, scatter plots
 ✓ Python Library        Use in your own scripts
 ✓ BM25 Retrieval        Keyword-based scoring
-✓ MiniLM Embeddings     Semantic similarity
-✓ Batch Processing      Scan multiple pages
+✓ MiniLM Embeddings     Semantic similarity (all-MiniLM-L6-v2)
+✓ Batch Processing      Scan & compare multiple pages
 ✓ Custom Queries        Test with your queries
 ✓ JSON/CSV Export       Multiple output formats
 ✓ Offline Operation     No API keys needed
@@ -104,6 +116,7 @@ Core:
 UI:
   - streamlit         Dashboard
   - pandas            Data handling
+  - plotly            Interactive charts
 
 Testing:
   - pytest            Test framework

@@ -26,9 +26,10 @@ GEO Auditor is a **prototype-level, open-source tool** that helps you assess how
 ✅ **Laptop-friendly**: Runs entirely on CPU, no GPU or cloud services required  
 ✅ **No API costs**: Uses local models (BM25 + MiniLM)  
 ✅ **Comprehensive scoring**: 5 sub-scores combined into overall GEO score (0-100)  
+✅ **Rich visualizations**: Interactive charts and gauges (Plotly-powered)  
 ✅ **Actionable insights**: Specific suggestions for improvement  
 ✅ **Multiple interfaces**: CLI tool + Streamlit dashboard  
-✅ **Batch processing**: Scan entire sitemaps  
+✅ **Batch processing**: Scan entire sitemaps with comparative analysis  
 
 ## Architecture
 
@@ -74,7 +75,7 @@ GEO Auditor is a **prototype-level, open-source tool** that helps you assess how
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/geo-auditor.git
+git clone https://github.com/msiroya21/geo-auditor.git
 cd geo-auditor
 
 # Install dependencies
@@ -88,7 +89,58 @@ pip install -e .
 
 The first time you run GEO Auditor, it will download the MiniLM model (~80MB). This only happens once.
 
-## Usage
+## Quick Start
+
+### 1. Analyze a Single URL (CLI)
+
+```bash
+python cli/geo.py scan https://example.com
+```
+
+### 2. Use the Interactive Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Then open http://localhost:8501 and navigate to:
+- **Analyze page**: Single URL with interactive visualizations
+- **Batch page**: Multi-URL comparison and analytics
+
+### 3. Analyze Multiple URLs (CLI)
+
+```bash
+# From a sitemap
+python cli/geo.py scan-site https://example.com/sitemap.xml
+
+# Auto-discover sitemap
+python cli/geo.py scan-site https://example.com --max-pages 10
+```
+
+### 4. Export Results
+
+```bash
+# JSON format
+python cli/geo.py scan https://example.com --output results.json
+
+# CSV format
+python cli/geo.py scan https://example.com --output results.csv --format csv
+```
+
+### 5. Use as a Python Library
+
+```python
+from geo_auditor import crawl_url, extract_content, compute_features, score_page
+
+result = crawl_url("https://example.com")
+content = extract_content(result['html'])
+features = compute_features(content, content['text_content'])
+score = score_page("https://example.com", content, features)
+
+print(f"GEO Score: {score['geo_score']:.1f}/100")
+```
+
+## Detailed Usage
 
 ### CLI Tool
 
@@ -130,11 +182,34 @@ python cli/geo.py scan-site https://example.com --max-pages 20
 
 ### Streamlit Dashboard
 
+The Streamlit dashboard provides an interactive, visual interface for analyzing your content's GEO performance.
+
 ```bash
 streamlit run dashboard/app.py
 ```
 
 Then open your browser to `http://localhost:8501`
+
+#### Dashboard Features
+
+**Single URL Analysis (`/Analyze`):**
+- 🎯 **Overall GEO Score Gauge**: Speedometer-style visualization with color-coded performance zones
+- 🕸️ **5-Dimension Spider Chart**: Radar chart showing Retrievability, Content Structure, Citeability, Readability, and Metadata scores
+- 📊 **AI Retrieval Performance**: Compare BM25 (keyword matching) vs Semantic (AI understanding) scores
+- 🔥 **GEO Feature Checklist**: Visual status indicators for 8 key optimization features (structured data, headings, FAQ schema, citations, lists, Q/A patterns, meta description, title tag)
+- 💡 **Priority-Based Recommendations**: High/Medium/Low priority suggestions for improvement
+- 📈 **Detailed Metrics Expander**: Deep dive into retrievability details, content metrics, and structure analysis
+
+**Batch Analysis (`/Batch`):**
+- 📈 **Summary Statistics**: Total URLs analyzed, success/failure rates, average GEO score
+- 🎯 **Average GEO Score Gauge**: Aggregate performance across all URLs
+- 🕸️ **Per-URL Spider Charts**: Individual radar charts for each analyzed URL (with smart dropdown for 3+ URLs)
+- 🎯 **AI Retrieval Charts**: 
+  - Grouped bar chart comparing BM25 vs Semantic scores across URLs
+  - Scatter plot showing keyword-semantic clustering patterns with quadrant analysis
+- 🔥 **Feature Presence Heatmap**: Color-coded matrix showing which GEO features are present across all URLs
+- 📥 **Export Results**: Download analysis as CSV or JSON
+- 📚 **Educational Expanders**: Detailed explanations of BM25, semantic matching, clustering patterns, and each GEO feature
 
 ### Python Library
 
@@ -204,6 +279,69 @@ GEO Score = 0.35 * Retrievability
 - 🟠 **40-59**: Fair - Needs significant optimization work
 - 🔴 **0-39**: Poor - Major changes needed
 
+## Examples
+
+### Example 1: Basic Scan Output
+
+```bash
+$ python cli/geo.py scan https://example.com
+
+============================================================
+GEO AUDIT RESULTS
+============================================================
+
+URL: https://example.com
+🎯 Overall GEO Score: 🟢 72.5/100
+
+📊 Sub-Scores:
+  Retrievability:     🟢 68.2/100
+  Content Structure:  🟢 75.0/100
+  Citeability:        🟡 65.0/100
+  Readability:        🟢 80.0/100
+  Metadata Quality:   🟢 70.0/100
+
+💡 Suggestions: 3 recommendations
+============================================================
+```
+
+### Example 2: Batch Analysis
+
+Compare multiple URLs:
+
+```python
+from geo_auditor import crawl_url, extract_content, compute_features, score_page
+
+urls = [
+    "https://yoursite.com/page1",
+    "https://competitor.com/page1",
+]
+
+for url in urls:
+    result = crawl_url(url)
+    content = extract_content(result['html'])
+    features = compute_features(content, content['text_content'])
+    score = score_page(url, content, features)
+    print(f"{url}: {score['geo_score']:.1f}/100")
+```
+
+### Example 3: Custom Queries
+
+Test with domain-specific queries:
+
+```bash
+python cli/geo.py scan https://example.com \
+  --queries "how to deploy kubernetes,k8s best practices,troubleshoot pods"
+```
+
+### Example 4: Export to CSV
+
+```bash
+python cli/geo.py scan-site https://example.com/sitemap.xml \
+  --output site_audit.csv \
+  --format csv \
+  --max-pages 20
+```
+
 ## Project Structure
 
 ```
@@ -213,7 +351,7 @@ geo-auditor/
 │   ├── crawler.py        # Web crawler
 │   ├── extractor.py      # Content extraction
 │   ├── features.py       # Feature computation
-│   ├── scoring.py        # GEO scoring logic
+│   ├── scoring.py        # GEO scoring logic (BM25 + MiniLM)
 │   ├── suggestions.py    # Improvement suggestions
 │   └── utils.py          # Utility functions
 │
@@ -221,7 +359,13 @@ geo-auditor/
 │   └── geo.py            # CLI entry point
 │
 ├── dashboard/            # Streamlit dashboard
-│   └── app.py            # Dashboard app
+│   ├── app.py            # Main dashboard (landing page)
+│   └── pages/
+│       ├── 1_Analyze.py  # Single URL analysis with visualizations
+│       └── 2_Batch.py    # Batch analysis with comparative charts
+│
+├── backend/              # [WIP] FastAPI server (not currently active)
+├── frontend/             # [WIP] React frontend (not currently active)
 │
 ├── tests/                # Unit tests
 │   ├── test_crawler.py
@@ -232,11 +376,11 @@ geo-auditor/
 │   └── demo_notebook.ipynb
 │
 ├── README.md             # This file
-├── requirements.txt      # Python dependencies
+├── requirements.txt      # Python dependencies (incl. plotly)
 ├── setup.py              # Package setup
 ├── LICENSE               # MIT license
 ├── CONTRIBUTING.md       # Contribution guidelines
-└── CODE_OF_CONDUCT.md    # Code of conduct
+└── ARCHITECTURE.md       # Technical architecture details
 ```
 
 ## Contributing
@@ -248,11 +392,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ### Areas for Contribution
 
 - 🐛 Bug fixes and improvements
-- 💡 New scoring metrics
-- 📊 Better visualization
+- 📊 New scoring metrics
+- 📈 Better visualization and UX enhancements
 - 📝 Documentation improvements
-- ✨ Feature enhancements
+- ✨ Feature enhancements (JS rendering, authentication, etc.)
 - 🧪 Testing and validation
+- 🌐 Internationalization/localization
+- 🔌 API integrations (Google Analytics, Search Console, etc.)
 
 ## Limitations (Prototype)
 
@@ -271,11 +417,14 @@ These are **intentional design choices** to keep the tool simple, accessible, an
 
 - [ ] JavaScript rendering support (Playwright/Selenium)
 - [ ] More sophisticated ML scoring models
-- [ ] Competitive analysis (compare multiple sites)
+- [ ] Competitive analysis (compare multiple sites side-by-side)
 - [ ] Historical tracking (monitor GEO score over time)
-- [ ] Integration with Google Analytics
-- [ ] Chrome extension
-- [ ] API endpoint support
+- [ ] Integration with Google Analytics and Search Console
+- [ ] Chrome extension for on-page analysis
+- [ ] REST API endpoint support
+- [ ] PDF report generation
+- [ ] White-label dashboard customization
+- [ ] Multi-language content analysis
 
 ## Research & Citation
 
@@ -286,7 +435,7 @@ If you use GEO Auditor in research, please cite:
   title={GEO Auditor: A Tool for Assessing Generative Engine Optimization},
   author={GEO Auditor Contributors},
   year={2025},
-  url={https://github.com/yourusername/geo-auditor}
+  url={https://github.com/msiroya21/geo-auditor}
 }
 ```
 
@@ -302,10 +451,9 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## Support
 
-- 🐛 [Report bugs](https://github.com/yourusername/geo-auditor/issues)
-- 💡 [Request features](https://github.com/yourusername/geo-auditor/issues)
-- 💬 [Discussions](https://github.com/yourusername/geo-auditor/discussions)
+-  [Report bugs](https://github.com/msiroya21/geo-auditor/issues)
+-  [Request features](https://github.com/msiroya21/geo-auditor/issues)
+-  [Discussions](https://github.com/msiroya21/geo-auditor/discussions)
 
 ---
 
-**Built with ❤️ for the open-source community**
